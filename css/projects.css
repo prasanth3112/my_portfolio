@@ -1,0 +1,723 @@
+/* =====================================================================
+   PROJECTS — listing page, detail page and home-page cards
+   Built on the tokens in style.css (--ac, --bg, --card, --text ...)
+   ===================================================================== */
+
+/* ---------- shared card (home + listing) ---------- */
+.prcard{
+    display:block;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--r);
+    overflow:hidden;
+    height:100%;
+    transition:transform .4s,box-shadow .4s,border-color .4s
+}
+.prcard:hover{
+    transform:translateY(-8px);
+    box-shadow:var(--s3);
+    border-color:rgba(var(--ac2),.25)
+}
+.prcard .pfimgbox{
+    aspect-ratio:4/3;
+    background:var(--bg3)
+}
+.prcard .pfimgbox img{
+    display:block;
+    object-position:center top
+}
+/* scroll reveal (js/projects.js) */
+.rv{
+    opacity:0;
+    transform:translateY(36px)
+}
+.rv.in{
+    opacity:1;
+    transform:none;
+    transition:opacity .4s ease,transform .4s cubic-bezier(.23,1,.32,1),box-shadow .4s,border-color .4s
+}
+.prcard.rv.in:hover{
+    transform:translateY(-8px)
+}
+.prcard .pfxp{
+    transform:scale(0)
+}
+.prcard:hover .pfxp{
+    transform:scale(1)
+}
+.prcard:hover .pfov{
+    opacity:1
+}
+.prcard:hover .pfimgbox img{
+    transform:scale(1.06)
+}
+.prmeta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:12px;
+    font-size:.74rem;
+    color:var(--text3);
+    font-weight:500
+}
+.prmeta .go{
+    color:var(--ac);
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:gap .3s
+}
+.prcard:hover .prmeta .go{
+    gap:10px
+}
+.pfsub{
+    font-size:.84rem;
+    color:var(--text2);
+    line-height:1.6;
+    margin-bottom:10px
+}
+.pfcount{
+    font-size:.66rem;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text3)
+}
+.pfall{
+    margin-top:48px;
+    text-align:center
+}
+
+/* ---------- inner page hero ---------- */
+.phero{
+    padding:170px 0 70px;
+    background:var(--bg);
+    position:relative;
+    overflow:hidden
+}
+.phero .hwm{
+    top:auto;
+    bottom:-4vw
+}
+.crumbs{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    font-size:.78rem;
+    color:var(--text3);
+    margin-bottom:22px
+}
+.crumbs a{
+    color:var(--text2);
+    transition:color .2s
+}
+.crumbs a:hover{
+    color:var(--ac)
+}
+.crumbs i{
+    font-size:.55rem
+}
+.phttl{
+    font-family:'Phudu',cursive;
+    font-size:clamp(2.6rem,7vw,6rem);
+    font-weight:900;
+    letter-spacing:-.035em;
+    line-height:1;
+    margin-bottom:20px
+}
+.phttl em{
+    color:var(--ac);
+    font-style:normal
+}
+.phsub{
+    font-size:1.05rem;
+    color:var(--text2);
+    max-width:620px;
+    line-height:1.8
+}
+
+/* ---------- listing page ---------- */
+#plist{
+    padding:20px 0 120px;
+    background:var(--bg)
+}
+.pcatsec{
+    margin-top:70px
+}
+.pcatsec:first-child{
+    margin-top:0
+}
+.pcathead{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:26px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--border)
+}
+.pcathead h2{
+    font-size:clamp(1.6rem,3vw,2.3rem);
+    font-weight:800;
+    letter-spacing:-.02em;
+    margin:0
+}
+.pcathead span{
+    font-size:.78rem;
+    font-weight:600;
+    color:var(--ac)
+}
+.pstats{
+    display:flex;
+    flex-wrap:wrap;
+    gap:36px;
+    margin-top:34px
+}
+.pstat b{
+    display:block;
+    font-family:'Phudu',cursive;
+    font-size:2.4rem;
+    line-height:1;
+    color:var(--text)
+}
+.pstat span{
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--text3)
+}
+
+/* ---------- detail page ---------- */
+.pdcover{
+    border-radius:var(--r);
+    overflow:hidden;
+    border:1px solid var(--border);
+    box-shadow:var(--s2);
+    background:var(--bg3)
+}
+.pdcover img{
+    width:100%;
+    max-height:640px;
+    object-fit:contain;
+    display:block
+}
+.pdinfo{
+    padding:90px 0 40px;
+    background:var(--bg)
+}
+.pdlead{
+    font-size:1.12rem;
+    line-height:1.85;
+    color:var(--text);
+    margin-bottom:22px
+}
+.pdtext p{
+    font-size:.95rem;
+    color:var(--text2);
+    line-height:1.9;
+    margin-bottom:16px
+}
+.pdtext strong,.pdtext em{
+    color:var(--text)
+}
+.pdside{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--r);
+    padding:28px 26px;
+    position:sticky;
+    top:100px
+}
+.pdrow{
+    padding:14px 0;
+    border-bottom:1px solid var(--border)
+}
+.pdrow:first-child{
+    padding-top:0
+}
+.pdrow:last-child{
+    border-bottom:none;
+    padding-bottom:0
+}
+.pdrow .pdval{
+    margin-top:2px
+}
+.pdchips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:6px
+}
+.pdswatch{
+    display:flex;
+    gap:8px;
+    margin-top:8px
+}
+.pdswatch span{
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.15)
+}
+.pdgal{
+    padding:30px 0 100px;
+    background:var(--bg)
+}
+.pdsec{
+    margin-top:60px
+}
+.pdsec:first-child{
+    margin-top:0
+}
+.pdsechead{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:24px
+}
+.pdsechead h3{
+    font-size:clamp(1.4rem,2.6vw,2rem);
+    font-weight:800;
+    letter-spacing:-.02em;
+    margin:0
+}
+.pdsechead .ln{
+    flex:1;
+    height:1px;
+    background:var(--border)
+}
+.pdsechead .ct{
+    font-size:.74rem;
+    font-weight:600;
+    color:var(--text3)
+}
+/* uniform gallery grid: every tile is the same height, the design is shown whole */
+.masonry{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:18px
+}
+.masonry.one{
+    grid-template-columns:1fr
+}
+.gimg{
+    height:300px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px;
+    background:var(--bg2);
+    overflow:hidden
+}
+.masonry.one .gimg{
+    height:min(560px,70vw)
+}
+.gimg img{
+    max-width:100%;
+    max-height:100%;
+    width:auto !important;
+    height:auto;
+    object-fit:contain;
+    border-radius:4px;
+    box-shadow:var(--s1)
+}
+.gitem{
+    display:flex !important;
+    flex-direction:column;
+    height:100%;
+    border-radius:var(--rs);
+    overflow:hidden;
+    border:1px solid var(--border);
+    background:var(--card);
+    cursor:zoom-in;
+    position:relative;
+    display:block;
+    width:100%;
+    padding:0;
+    text-align:left;
+    font-family:inherit;
+    color:inherit
+}
+.gitem img{
+    width:100%;
+    display:block;
+    transition:transform .6s cubic-bezier(.23,1,.32,1)
+}
+.gitem:hover img{
+    transform:scale(1.035)
+}
+.gitem figcaption{
+    padding:10px 14px;
+    font-size:.78rem;
+    font-weight:500;
+    color:var(--text2);
+    border-top:1px solid var(--border)
+}
+.gitem .zm{
+    position:absolute;
+    top:10px;
+    right:10px;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:#fff;
+    color:var(--ac);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:.78rem;
+    transform:scale(0);
+    transition:transform .3s
+}
+.gitem:hover .zm{
+    transform:scale(1)
+}
+.gitem:focus-visible{
+    outline:2px solid var(--ac);
+    outline-offset:3px
+}
+
+/* prev / next */
+.pdnav{
+    background:var(--bg2);
+    padding:70px 0
+}
+.pdnavgrid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px
+}
+.pdnavlink{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--r);
+    padding:16px;
+    transition:all .35s
+}
+.pdnavlink:hover{
+    border-color:rgba(var(--ac2),.3);
+    transform:translateY(-4px);
+    box-shadow:var(--s2)
+}
+.pdnavlink img{
+    width:86px;
+    height:86px;
+    object-fit:cover;
+    border-radius:var(--rs);
+    flex-shrink:0
+}
+.pdnavlink.nx{
+    flex-direction:row-reverse;
+    text-align:right
+}
+.pdnavlink small{
+    display:block;
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ac);
+    margin-bottom:4px
+}
+.pdnavlink b{
+    font-family:'Phudu',cursive;
+    font-size:1.2rem;
+    line-height:1.2;
+    color:var(--text)
+}
+.pdmissing{
+    padding:200px 0 140px;
+    text-align:center
+}
+
+/* ---------- lightbox ---------- */
+#lbx{
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    background:rgba(8,8,16,.94);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    cursor:auto
+}
+#lbx.on{
+    display:flex
+}
+/* fixed stage: same frame for every image, the image fits inside (no stretch, no crop) */
+#lbx .lbstage{
+    width:min(86vw,1400px);
+    height:min(80vh,900px);
+    display:flex;
+    align-items:center;
+    justify-content:center
+}
+#lbx .lbstage img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    user-select:none;
+    -webkit-user-drag:none;
+    filter:drop-shadow(0 24px 60px rgba(0,0,0,.55));
+    transition:opacity .25s
+}
+#lbx .lbstage img.ld{
+    opacity:0
+}
+@media(max-width:767px){
+    #lbx .lbstage{
+        width:94vw;
+        height:68vh
+    }
+}
+#lbx .lbbtn{
+    position:absolute;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.08);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:background .25s
+}
+#lbx .lbbtn:hover{
+    background:var(--ac);
+    border-color:var(--ac)
+}
+#lbx .lbx-close{
+    top:20px;
+    right:20px
+}
+#lbx .lbx-prev{
+    left:20px;
+    top:50%;
+    transform:translateY(-50%)
+}
+#lbx .lbx-next{
+    right:20px;
+    top:50%;
+    transform:translateY(-50%)
+}
+#lbx .lbcap{
+    position:absolute;
+    bottom:18px;
+    left:0;
+    right:0;
+    text-align:center;
+    color:rgba(255,255,255,.8);
+    font-size:.85rem
+}
+html.lb-open,
+html.lb-open body{
+    overflow:hidden !important;
+    overscroll-behavior:none
+}
+body.lb-open{
+    cursor:auto
+}
+#lbx{
+    overscroll-behavior:contain;
+    touch-action:none
+}
+body.lb-open .cO,body.lb-open .cI{
+    display:none
+}
+
+/* ---------- responsive ---------- */
+@media(max-width:991px){
+    .pdside{
+        position:static;
+        margin-top:30px
+    }
+}
+@media(max-width:767px){
+    .phero{
+        padding:120px 0 40px
+    }
+    .pdinfo{
+        padding:50px 0 20px
+    }
+    .pdnavgrid{
+        grid-template-columns:1fr
+    }
+    .pdnavlink img{
+        width:64px;
+        height:64px
+    }
+    #lbx .lbx-prev,#lbx .lbx-next{
+        top:auto;
+        bottom:56px;
+        transform:none
+    }
+    .pstats{
+        gap:24px
+    }
+}
+/* category filter: swipeable slider on mobile */
+@media(max-width:767px){
+    .pffilter{
+        flex-wrap:nowrap;
+        overflow-x:auto;
+        overscroll-behavior-x:contain;
+        scroll-snap-type:x proximity;
+        -webkit-overflow-scrolling:touch;
+        scrollbar-width:none;
+        width:100%;
+        max-width:100%;
+        padding:2px 0 6px;
+        -webkit-mask-image:linear-gradient(to right,#000 85%,transparent);
+        mask-image:linear-gradient(to right,#000 85%,transparent)
+    }
+    .pffilter::-webkit-scrollbar{
+        display:none
+    }
+    .pffilter .pfbtn{
+        flex:0 0 auto;
+        white-space:nowrap;
+        scroll-snap-align:start
+    }
+    .pffilter.at-end{
+        -webkit-mask-image:none;
+        mask-image:none
+    }
+}
+/* home + projects page: 2 compact cards per row on phones */
+@media(max-width:575px){
+    :is(#pfGrid,#plistWrap .row){
+        --bs-gutter-x:12px;
+        --bs-gutter-y:12px
+    }
+    :is(#pfGrid,#plistWrap .row) .prcard{
+        border-radius:14px
+    }
+    :is(#pfGrid,#plistWrap .row) .pfbody{
+        padding:10px 11px 12px
+    }
+    :is(#pfGrid,#plistWrap .row) .pfcat{
+        font-size:.56rem;
+        letter-spacing:.06em;
+        margin-bottom:3px;
+        line-height:1.3
+    }
+    :is(#pfGrid,#plistWrap .row) .pfttl{
+        font-size:.92rem;
+        line-height:1.15;
+        margin-bottom:0
+    }
+    :is(#pfGrid,#plistWrap .row) .pfsub,:is(#pfGrid,#plistWrap .row) .pftags,:is(#pfGrid,#plistWrap .row) .pfxp{
+        display:none
+    }
+    :is(#pfGrid,#plistWrap .row) .prmeta{
+        margin-top:8px;
+        font-size:.66rem;
+        flex-wrap:wrap;
+        gap:2px 8px
+    }
+    :is(#pfGrid,#plistWrap .row) .pfcount{
+        font-size:.58rem
+    }
+    :is(#pfGrid,#plistWrap .row) .prmeta .go{
+        font-size:.68rem
+    }
+    :is(#pfGrid,#plistWrap .row) .prcard:hover,:is(#pfGrid,#plistWrap .row) .prcard.rv.in:hover{
+        transform:none
+    }
+}
+@media (hover:none){
+    body{
+        cursor:auto
+    }
+    .cO,.cI{
+        display:none
+    }
+}
+
+/* icon placeholder for projects without screenshots (js/projects.js) */
+.pfph{
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    padding:20px;
+    text-align:center;
+    background:linear-gradient(135deg,rgba(var(--ac2),.16),rgba(var(--ac2),.04)),var(--bg3);
+    color:var(--ac);
+    transition:transform .6s cubic-bezier(.23,1,.32,1)
+}
+.pfph i{font-size:clamp(1.8rem,4vw,2.8rem)}
+.pfph span{
+    font-family:'Phudu',sans-serif;
+    font-weight:700;
+    font-size:clamp(.9rem,1.6vw,1.2rem);
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--text3)
+}
+.prcard:hover .pfph{transform:scale(1.06)}
+
+/* project card without a live link yet */
+.prcard.nolink{cursor:default}
+.prcard.nolink:hover{transform:none;box-shadow:none;border-color:var(--border)}
+.prcard.nolink:hover .pfimgbox img,.prcard.nolink:hover .pfph{transform:none}
+.prcard.nolink:hover .pfov{opacity:0}
+.prcard.nolink.rv.in:hover{transform:none}
+
+/* project count inside filter buttons */
+.pfbtn .pfn{
+    display:inline-block;
+    min-width:20px;
+    margin-left:6px;
+    padding:1px 6px;
+    border-radius:20px;
+    font-size:.7em;
+    line-height:1.5;
+    text-align:center;
+    background:rgba(var(--ac2),.14);
+    color:inherit
+}
+.pfbtn.on .pfn{background:rgba(255,255,255,.25)}
+
+/* key-integration highlight on a project card (p.highlight) */
+.pfhl{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:10px 0 4px;
+    padding:8px 12px;
+    border-radius:10px;
+    border:1px solid rgba(var(--ac2),.35);
+    background:rgba(var(--ac2),.1);
+    color:var(--ac);
+    font-size:.78rem;
+    font-weight:700;
+    line-height:1.3
+}
+.pfbadge{
+    position:absolute;
+    top:12px;
+    left:12px;
+    z-index:2;
+    padding:5px 11px;
+    border-radius:20px;
+    background:var(--ac);
+    color:#fff;
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    box-shadow:0 4px 14px rgba(var(--ac2),.4)
+}
